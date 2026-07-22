@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hệ thống Quản lý Nhân sự &amp; Công việc QS</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- MÀN HÌNH ĐĂNG NHẬP -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <h1>Hệ thống Quản lý Nhân sự &amp; Công việc QS</h1>
+    <p class="login-sub">Đăng nhập để tiếp tục</p>
+    <form id="login-form">
+      <label>Tên đăng nhập
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Mật khẩu
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="error-text" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+    </form>
+    <div class="login-hint">
+      <strong>Tài khoản mẫu</strong>
+      <ul>
+        <li><code>tnqs</code> / <code>tnqs123</code> — Trưởng nhóm Quản sát (toàn quyền)</li>
+        <li><code>cv1</code> / <code>cv123</code> — CV Soạn thảo &amp; Báo cáo</li>
+        <li><code>cv2</code> / <code>cv123</code> — CV Nghiên cứu &amp; Tổng hợp</li>
+        <li><code>cv3</code> / <code>cv123</code> — CV Rà soát &amp; Kiểm soát</li>
+      </ul>
+      <p class="warn-text">⚠ Dữ liệu lưu ngay trên trình duyệt của máy này (localStorage). Đây không phải cơ chế bảo mật thật sự — chỉ để phân chia giao diện theo vai trò. Dùng nút <em>Xuất/Nhập dữ liệu</em> để chia sẻ dữ liệu giữa các máy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ỨNG DỤNG CHÍNH -->
+<div id="app-shell" class="app-shell" hidden>
+  <aside class="sidebar">
+    <div class="brand">Quản lý QS</div>
+    <nav class="nav">
+      <a href="#dashboard" data-route="dashboard" class="nav-link">📊 Tổng quan</a>
+      <a href="#nhan-su" data-route="nhan-su" class="nav-link">👥 Nhân sự</a>
+      <a href="#cong-viec" data-route="cong-viec" class="nav-link">📋 Công việc</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="btn-export" class="btn btn-ghost btn-block">⬇ Xuất dữ liệu</button>
+      <button id="btn-import" class="btn btn-ghost btn-block">⬆ Nhập dữ liệu</button>
+      <input type="file" id="import-file-input" accept="application/json" hidden />
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div id="topbar-title" class="topbar-title">Tổng quan</div>
+      <div class="topbar-user">
+        <span id="current-user-label"></span>
+        <button id="btn-logout" class="btn btn-outline">Đăng xuất</button>
+      </div>
+    </header>
+    <main id="view-root" class="view-root"></main>
+  </div>
+</div>
+
+<!-- MODAL DÙNG CHUNG -->
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div id="modal-box" class="modal-box"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
